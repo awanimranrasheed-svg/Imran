@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imran — Graphic Designer</title>
+<meta name="description" content="Imran, Graphic Designer — portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f6f3;
+    --ink:#151513;
+    --ink-soft:#5b5b56;
+    --line:#dcdbd4;
+    --accent:#3d3dff;
+    --accent-soft:#e8e8ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.02em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  /* crop-mark signature, used at section corners */
+  .crop{position:relative;}
+  .crop::before,.crop::after{
+    content:"";
+    position:absolute;
+    width:14px;height:14px;
+    border:1.25px solid var(--ink);
+    opacity:0.55;
+  }
+  .crop::before{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+  .crop::after{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,246,243,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 0;
+  }
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;}
+  .logo span{color:var(--accent);}
+  nav ul{list-style:none;display:flex;gap:32px;}
+  nav a{font-size:14px;font-weight:500;color:var(--ink-soft);transition:color .15s;}
+  nav a:hover{color:var(--ink);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;}
+
+  /* hero */
+  .hero{
+    padding:120px 0 96px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1.25px;background:var(--accent);}
+  h1.hero-title{
+    font-size:clamp(48px,8vw,104px);
+    font-weight:700;
+    line-height:0.98;
+    margin-bottom:28px;
+  }
+  .hero-title em{font-style:normal;color:var(--accent);}
+  .hero-sub{
+    max-width:520px;
+    font-size:18px;
+    color:var(--ink-soft);
+    margin-bottom:40px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;
+    font-size:14px;font-weight:600;
+    border-radius:2px;
+    transition:all .15s;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{background:var(--accent);}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* section shell */
+  section{padding:96px 0;border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;gap:24px;flex-wrap:wrap;
+  }
+  .section-num{
+    font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--ink-soft);
+    letter-spacing:0.06em;
+  }
+  h2.section-title{font-size:clamp(30px,4vw,44px);font-weight:600;}
+
+  /* about */
+  .about-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;
+  }
+  .about-text p{color:var(--ink-soft);margin-bottom:18px;font-size:16px;max-width:52ch;}
+  .about-text p:last-child{margin-bottom:0;}
+  .skills-list{list-style:none;}
+  .skills-list li{
+    display:flex;justify-content:space-between;
+    padding:16px 0;border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .skills-list li:first-child{padding-top:0;}
+  .skills-list span:first-child{font-weight:500;}
+  .skills-list span:last-child{color:var(--ink-soft);font-size:13px;}
+
+  /* case study */
+  .case-study{border:1px solid var(--line);padding:48px;margin-bottom:0;}
+  .case-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:32px;flex-wrap:wrap;margin-bottom:28px;
+    padding-bottom:28px;border-bottom:1px solid var(--line);
+  }
+  .case-title{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:10px;}
+  .case-desc{color:var(--ink-soft);max-width:56ch;font-size:15px;}
+  .case-tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .case-tags span{font-size:12px;color:var(--ink-soft);border:1px solid var(--line);padding:5px 12px;border-radius:20px;white-space:nowrap;}
+
+  .gallery{column-count:3;column-gap:14px;}
+  .gallery figure{
+    break-inside:avoid;margin:0 0 14px;
+    border:1px solid var(--line);overflow:hidden;
+    background:#fff;
+  }
+  .gallery img{width:100%;display:block;transition:transform .35s ease;}
+  .gallery a{display:block;overflow:hidden;}
+  .gallery a:hover img{transform:scale(1.035);}
+  .gallery figcaption{
+    padding:10px 14px;font-size:12.5px;color:var(--ink-soft);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:820px){
+    .gallery{column-count:1;}
+  }
+  @media (min-width:821px) and (max-width:1100px){
+    .gallery{column-count:2;}
+  }
+
+  /* contact */
+  .contact-inner{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;
+  }
+  .contact-title{font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.05;margin-bottom:24px;}
+  .contact-title span{color:var(--accent);}
+  .contact-list{list-style:none;}
+  .contact-list li{
+    padding:18px 0;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:15px;
+  }
+  .contact-list li:last-child{border-bottom:1px solid var(--line);}
+  .contact-list a{font-weight:500;}
+  .contact-list a:hover{color:var(--accent);}
+  .contact-label{color:var(--ink-soft);font-size:13px;text-transform:uppercase;letter-spacing:0.06em;}
+
+  footer{padding:28px 0;}
+  .footer-row{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--ink-soft);flex-wrap:wrap;gap:12px;
+  }
+
+  @media (max-width:820px){
+    .about-grid,.contact-inner{grid-template-columns:1fr;gap:40px;}
+    .work-grid{grid-template-columns:1fr;}
+    nav ul{
+      position:fixed;top:69px;left:0;right:0;
+      flex-direction:column;background:var(--paper);
+      border-bottom:1px solid var(--line);
+      padding:8px 32px 20px;gap:0;
+      display:none;
+    }
+    nav ul.open{display:flex;}
+    nav ul li{border-top:1px solid var(--line);}
+    nav ul li:first-child{border-top:none;}
+    nav a{display:block;padding:14px 0;}
+    .nav-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Imran<span>.</span></a>
+    <nav>
+      <ul id="navList">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Graphic Designer</div>
+      <h1 class="hero-title">Design that<br>says it <em>clearly.</em></h1>
+      <p class="hero-sub">I'm Imran — I design brand identities, print layouts, and digital visuals with a focus on clarity, structure, and intention.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View Work</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-num">01 — Selected Work</div>
+          <h2 class="section-title">Recent projects</h2>
+        </div>
+      </div>
+      <div class="case-study crop">
+        <div class="case-head">
+          <div>
+            <div class="case-title">Flavor Street — Fast Food & More</div>
+            <p class="case-desc">A complete brand identity and marketing system for a fast-food restaurant: logo, loyalty program, menus, seasonal campaigns, staff uniforms, and storefront signage.</p>
+          </div>
+          <div class="case-tags">
+            <span>Logo</span><span>Print</span><span>Social</span><span>Signage</span><span>Merch</span>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure>
+            <a href="assets/flavorstreet-logo.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-logo.jpg" alt="Flavor Street logo mark" loading="lazy"></a>
+            <figcaption>Logo & brand mark</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-loyalty-01.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-loyalty-01.jpg" alt="Flavor Street loyalty card design" loading="lazy"></a>
+            <figcaption>Loyalty card — concept 1</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-loyalty-02.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-loyalty-02.jpg" alt="Flavor Street loyalty card design variant" loading="lazy"></a>
+            <figcaption>Loyalty card — concept 2</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-menu-trifold.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-menu-trifold.jpg" alt="Flavor Street trifold menu" loading="lazy"></a>
+            <figcaption>Menu — trifold layout</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-menu-poster-01.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-menu-poster-01.jpg" alt="Flavor Street menu poster" loading="lazy"></a>
+            <figcaption>Menu — poster layout</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-menu-poster-03.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-menu-poster-03.jpg" alt="Flavor Street menu strip layout" loading="lazy"></a>
+            <figcaption>Menu — strip layout</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-deals-grid.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-deals-grid.jpg" alt="Flavor Street combo deals flyer" loading="lazy"></a>
+            <figcaption>Combo deals flyer</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-poster.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-poster.jpg" alt="Flavor Street promotional poster" loading="lazy"></a>
+            <figcaption>Promotional poster</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-menu-poster-02.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-menu-poster-02.jpg" alt="Flavor Street promotional poster alt layout" loading="lazy"></a>
+            <figcaption>Promotional poster — alt layout</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-seasonal-offers.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-seasonal-offers.jpg" alt="Flavor Street Ramadan, Eid and Independence Day campaign posters" loading="lazy"></a>
+            <figcaption>Seasonal campaign set</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-uniform.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-uniform.jpg" alt="Flavor Street staff uniform design" loading="lazy"></a>
+            <figcaption>Staff uniform design</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/flavorstreet-signage.jpg" target="_blank" rel="noopener"><img src="assets/flavorstreet-signage.jpg" alt="Flavor Street storefront signage mockup" loading="lazy"></a>
+            <figcaption>Storefront signage</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-num">02 — About</div>
+          <h2 class="section-title">A little about me</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a graphic designer focused on building visual identities that are clear, considered, and built to last — from logo systems to full brand guidelines.</p>
+          <p>My process starts with structure: understanding the audience, the message, and the constraints, before a single pixel is placed. Every choice — type, color, spacing — has to earn its place.</p>
+          <p>Available for freelance and collaboration. Based in Pakistan, working with clients everywhere.</p>
+        </div>
+        <ul class="skills-list">
+          <li><span>Brand Identity</span><span>Logo, guidelines, systems</span></li>
+          <li><span>Print Design</span><span>Posters, packaging, editorial</span></li>
+          <li><span>Digital Design</span><span>Social, web, UI assets</span></li>
+          <li><span>Typography</span><span>Type systems & layout</span></li>
+          <li><span>Tools</span><span>Illustrator, Photoshop, Figma</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div>
+          <div class="section-num" style="margin-bottom:20px;">03 — Contact</div>
+          <h2 class="contact-title">Let's make<br>something <span>clear.</span></h2>
+          <p style="color:var(--ink-soft);max-width:38ch;">Have a project in mind? Reach out — I'd love to hear about it.</p>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Email</span>
+            <a href="mailto:hannanqaiser60@gmail.com">hannanqaiser60@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">Phone</span>
+            <a href="tel:+923121819795">0312 1819795</a>
+          </li>
+          <li>
+            <span class="contact-label">Availability</span>
+            <span>Open to freelance</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> Imran. All rights reserved.</span>
+    <span>Graphic Design Portfolio</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle');
+  const list = document.getElementById('navList');
+  toggle.addEventListener('click', () => list.classList.toggle('open'));
+  list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => list.classList.remove('open')));
+</script>
+
+</body>
+</html>
